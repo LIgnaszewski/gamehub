@@ -1,5 +1,5 @@
 <?php
-
+session_start();
 if (isset($_POST["login"], $_POST["email"], $_POST["password"], $_POST["confirm_password"])) {
 
     $login = $_POST["login"];
@@ -22,12 +22,12 @@ if (isset($_POST["login"], $_POST["email"], $_POST["password"], $_POST["confirm_
     } else if ($password !== $confirm_password) {
         echo "Les mots de passe ne correspondent pas";
     } else {
-        session_start();
         $_SESSION['login'] = $login;
         $_SESSION['email'] = $email;
         $_SESSION['password'] = $password;
 
         echo "CONNECTER !";
+        echo $_SESSION['login'];
     }
 
 }

@@ -1,3 +1,6 @@
+<?php
+session_start()
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -31,6 +34,10 @@
             </div>
         </div>
     </nav>
+
+    <?php if (isset($_SESSION['login'])) : ?>
+        <p>Bonjour <?php echo htmlspecialchars($_SESSION['login']); ?></p>
+    <?php endif; ?>
 
     <header class="py-5 bg-secondary-subtle text-dark">
         <div class="container text-center">
